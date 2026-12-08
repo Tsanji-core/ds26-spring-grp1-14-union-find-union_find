@@ -1,3 +1,6 @@
+#pragma GCC optimize("O2")
+#include <stdio.h>
+#include <stdlib.h>
 #include "DS.h"
 
 void uf_init(WeightedUF *p_uf, int n)

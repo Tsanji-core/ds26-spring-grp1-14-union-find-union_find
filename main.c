@@ -1,4 +1,12 @@
+#pragma GCC optimize("O2")
+#include <stdio.h>
+#include <stdlib.h>
 #include "DS.h"
+
+/* DS.h-д зарлагдсан функцүүдтэй ижил зарлал (аюулгүй байлгахын тулд) */
+void uf_init(WeightedUF *p_uf, int n);
+int uf_find(WeightedUF *p_uf, int p);
+void uf_union(WeightedUF *p_uf, int p, int q);
 
 /* Хурдан оролт: fread-ээр буфер руу уншиж тоог гараар задлана */
 static char ibuf[1 << 16];
@@ -72,7 +80,7 @@ int main(void)
                 uf_union(&uf, id, nid);
         }
 
-        if (uf_connected(&uf, TOP, BOTTOM)) {
+        if (uf_find(&uf, TOP) == uf_find(&uf, BOTTOM)) {
             answer = i;
             break;
         }
